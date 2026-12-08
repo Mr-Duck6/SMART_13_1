@@ -1,0 +1,55 @@
+var Number lastEnergyKwh = 0
+var Number accumulatedCost = 0
+var Number lastPeak = 0
+
+rule "Energy cost and tariff period calculation"
+when
+    Item Meter_Energy changed or
+    Item Current_Tariff changed
+then
+    if (Meter_Energy.state instanceof Number && Current_Tariff.state instanceof Number) {
+        val currentEnergy = (Meter_Energy.state as Number).doubleValue
+        val delta = currentEnergy - lastEnergyKwh.doubleValue
+        if (delta > 0 && delta < 0.1) {
+            accumulatedCost = accumulatedCost.doubleValue + delta * (Current_Tariff.state as Number).doubleValue
+            Energy_Cost.postUpdate(accumulatedCost.doubleValue)
+        }
+        lastEnergyKwh = currentEnergy
+    }
+    val hour = now.getHour
+    if (hour >= 23 || hour < 7) {
+        Tariff_Period.postUpdate("Night")
+    } else if (hour >= 18) {
+        Tariff_Period.postUpdate("Peak")
+    } else {
+        Tariff_Period.postUpdate("Day")
+    }
+    var Number peakForBill = 0
+    if (Meter_Peak.state instanceof Number) {
+        peakForBill = (Meter_Peak.state as Number).doubleValue
+    }
+    Demand_Charge.postUpdate(peakForBill.doubleValue * 120)
+    Estimated_Bill.postUpdate(accumulatedCost.doubleValue + peakForBill.doubleValue * 120)
+end
+
+rule "Peak demand tracking"
+when
+    Item Meter_Power changed
+then
+    if (Meter_Power.state instanceof Number && Meter_Peak.state instanceof Number) {
+        val power = (Meter_Power.state as Number).doubleValue
+        val peak = (Meter_Peak.state as Number).doubleValue
+        if (power >= peak) {
+            Peak_Hour.postUpdate(now.toString)
+        }
+        if (power > 2.0) {
+            Savings_Tip.postUpdate("High load detected: check boiler and other large appliances")
+        } else if (power > 1.0) {
+            Savings_Tip.postUpdate("Consider shifting flexible loads outside peak tariff hours")
+        } else {
+            Savings_Tip.postUpdate("Load is within the normal simulated range")
+        }
+        Demand_Charge.postUpdate(peak * 120)
+        Estimated_Bill.postUpdate(accumulatedCost.doubleValue + peak * 120)
+    }
+end

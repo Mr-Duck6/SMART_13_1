@@ -1,0 +1,31 @@
+sitemap energy label="Energy Monitoring System" {
+    Frame label="Smart Meter — Live Measurements" {
+        Text item=Meter_Power label="Active Power"
+        Text item=Meter_Voltage
+        Text item=Meter_Current
+        Text item=Meter_PF
+        Text item=Meter_Energy
+        Text item=Meter_Baseline
+        Text item=Meter_Peak
+        Text item=Current_Tariff
+        Text item=Tariff_Period
+    }
+    Frame label="Appliance Disaggregation" {
+        Text item=Appliance_Fridge
+        Text item=Appliance_Boiler
+        Text item=Appliance_Lighting
+        Text item=Appliance_Computer
+    }
+    Frame label="Cost Analytics" {
+        Text item=Energy_Cost
+        Text item=Demand_Charge
+        Text item=Estimated_Bill
+        Text item=Peak_Hour
+        Text item=Savings_Tip
+    }
+    Frame label="Power History" {
+        Chart item=Meter_Power period=D refresh=30000
+        Chart item=Meter_Power period=W refresh=30000
+        Chart item=Meter_Energy period=D refresh=30000
+    }
+}

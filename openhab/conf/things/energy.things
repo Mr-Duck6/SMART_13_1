@@ -1,0 +1,17 @@
+Bridge mqtt:broker:mosquitto "Mosquitto MQTT Broker" [ host="mosquitto", port=1883, secure=false, clientID="openhab-energy" ] {
+    Thing topic energyMeter "Smart Meter" {
+        Channels:
+            Type number : voltage   "Voltage"      [ stateTopic="energy/meter/voltage", transformationPattern="JSONPATH:$.value" ]
+            Type number : current   "Current"      [ stateTopic="energy/meter/current", transformationPattern="JSONPATH:$.value" ]
+            Type number : power     "Power"        [ stateTopic="energy/meter/power", transformationPattern="JSONPATH:$.value" ]
+            Type number : pf        "Power Factor" [ stateTopic="energy/meter/power_factor", transformationPattern="JSONPATH:$.value" ]
+            Type number : energy    "Energy"       [ stateTopic="energy/meter/energy", transformationPattern="JSONPATH:$.value" ]
+            Type number : peak      "Peak Demand"  [ stateTopic="energy/meter/peak", transformationPattern="JSONPATH:$.value" ]
+            Type number : baseline  "Baseline"     [ stateTopic="energy/meter/baseline", transformationPattern="JSONPATH:$.value" ]
+            Type number : tariff    "Tariff"       [ stateTopic="energy/meter/tariff", transformationPattern="JSONPATH:$.value" ]
+            Type number : fridge    "Fridge"       [ stateTopic="energy/meter/fridge", transformationPattern="JSONPATH:$.value" ]
+            Type number : boiler    "Boiler"       [ stateTopic="energy/meter/boiler", transformationPattern="JSONPATH:$.value" ]
+            Type number : lighting  "Lighting"    [ stateTopic="energy/meter/lighting", transformationPattern="JSONPATH:$.value" ]
+            Type number : computer  "Computer"     [ stateTopic="energy/meter/computer", transformationPattern="JSONPATH:$.value" ]
+    }
+}

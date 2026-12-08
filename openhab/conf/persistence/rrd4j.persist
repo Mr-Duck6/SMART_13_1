@@ -1,0 +1,13 @@
+Strategies {
+    everyMinute : "0 * * * * ?"
+    everyHour   : "0 0 * * * ?"
+    default = everyChange
+}
+Items {
+    Meter_Voltage, Meter_Current, Meter_Power, Meter_PF,
+    Meter_Energy, Meter_Peak, Meter_Baseline, Current_Tariff,
+    Appliance_Fridge, Appliance_Boiler, Appliance_Lighting, Appliance_Computer
+        : strategy = everyChange, everyMinute, restoreOnStartup
+    Energy_Cost, Demand_Charge, Estimated_Bill
+        : strategy = everyChange, everyMinute, restoreOnStartup
+}

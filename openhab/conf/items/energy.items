@@ -1,0 +1,23 @@
+Group gEnergy "Energy Monitoring"
+
+Number Meter_Voltage "Voltage [%.1f V]" (gEnergy) { channel="mqtt:topic:mosquitto:energyMeter:voltage" }
+Number Meter_Current "Current [%.2f A]" (gEnergy) { channel="mqtt:topic:mosquitto:energyMeter:current" }
+Number Meter_Power "Active Power [%.3f kW]" (gEnergy) { channel="mqtt:topic:mosquitto:energyMeter:power" }
+Number Meter_PF "Power Factor [%.2f]" (gEnergy) { channel="mqtt:topic:mosquitto:energyMeter:pf" }
+Number Meter_Energy "Energy [%.4f kWh]" (gEnergy) { channel="mqtt:topic:mosquitto:energyMeter:energy" }
+Number Meter_Peak "Peak Demand [%.3f kW]" (gEnergy) { channel="mqtt:topic:mosquitto:energyMeter:peak" }
+Number Meter_Baseline "Consumption Baseline [%.3f kW]" (gEnergy) { channel="mqtt:topic:mosquitto:energyMeter:baseline" }
+Number Current_Tariff "Current Tariff [%.2f UAH/kWh]" (gEnergy) { channel="mqtt:topic:mosquitto:energyMeter:tariff" }
+
+Number Appliance_Fridge "Fridge [%.3f kW]" (gEnergy) { channel="mqtt:topic:mosquitto:energyMeter:fridge" }
+Number Appliance_Boiler "Boiler [%.3f kW]" (gEnergy) { channel="mqtt:topic:mosquitto:energyMeter:boiler" }
+Number Appliance_Lighting "Lighting [%.3f kW]" (gEnergy) { channel="mqtt:topic:mosquitto:energyMeter:lighting" }
+Number Appliance_Computer "Computer [%.3f kW]" (gEnergy) { channel="mqtt:topic:mosquitto:energyMeter:computer" }
+
+Number Energy_Cost "Accumulated Energy Cost [%.2f UAH]" (gEnergy)
+Number Demand_Charge "Estimated Demand Charge [%.2f UAH]" (gEnergy)
+Number Estimated_Bill "Estimated Monthly Bill [%.2f UAH]" (gEnergy)
+String Tariff_Period "Tariff Period [%s]" (gEnergy)
+String Peak_Hour "Peak Hour [%s]" (gEnergy)
+String Savings_Tip "Savings Opportunity [%s]" (gEnergy)
+
